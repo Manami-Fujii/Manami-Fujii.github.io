@@ -45,6 +45,16 @@ html,
 body {
   margin: 0;
   padding: 0;
+  padding-top: 10px;
+  /* padding-top: var(--header-height, 100px); */
+  margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+  body {
+    /* 2行の時のヘッダーの高さ + マージン */
+    padding-top: 80px; 
+  }
 }
 
 html {

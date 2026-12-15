@@ -2,31 +2,69 @@
   <style>
     /* 黒いヘッダーのスタイル */
     .site-header {
-      background-color: #222; /* または black, #000 などお好みの黒色 */
-      color: #fff; /* ヘッダー内の文字色を白に */
-      /* padding: 1rem 0; */
-      padding: 1rem; /* 左右にもpaddingを追加 */
-      margin-bottom: 2rem;
+      /* background-color: #222; または black, #000 などお好みの黒色 */
+      /* color: #fff; ヘッダー内の文字色を白に */
+      background-color: #ffffff;
+      color: #333333;
+      padding: 1rem 0;
+      margin-bottom: 400px;
+      position: fixed; /* ヘッダーを固定 */
+      top: 0; /* 画面上部に固定 */
+      left: 0; /* 画面左端から開始 */
+      right: 0; /* 画面右端まで */
+      width: 100%; /* 全幅に設定 */
+      z-index: 1000; /* 他の要素より上に表示 */
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* 影を追加して浮いている感を演出 */
+    }
+
+    /* メインコンテンツの上部マージンを調整（ヘッダーの高さ分空ける） */
+    body {
+      padding-top: 120px; /* ヘッダーとコンテンツの間に十分な距離を確保 */
+      /* 
+      距離の調整方法：
+      - より近づけたい場合: 80px～100px に減らす
+      - より離したい場合: 140px～160px に増やす
+      */
     }
 
     .site-header a {
-      color: #fff; /* ヘッダー内のリンク色を白に */
+      /* color: #fff; ヘッダー内のリンク色を白に */
+      background-color: #ffffff;
+      color: #333333;
       text-decoration: none; /* リンクの下線を削除 */
     }
 
     .site-header a:hover {
-      color: #ccc; /* ホバー時のリンク色を少し薄いグレーに */
+      background-color: #f5f5f5;
+      color: #000000;
+      /* color: #ccc; ホバー時のリンク色を少し薄いグレーに */
     }
 
+    body.dark-mode .site-header {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      border-bottom: 1px solid #333333;
+      /* box-shadow: 0 2px 4px rgba(255,255,255,0.1); */
+    }
+
+      /* ダークモード時のリンクスタイル */
+    body.dark-mode .site-header a {
+      background-color: transparent; /* ダークモード時も透明背景 */
+      color: #ffffff;
+    }
+
+    body.dark-mode .site-header .header-nav-item:hover {
+      background-color: #333333;
+      color: #ffffff;
+    }
+
+
     .header-sticky {
-      /* max-width: 1200px; */
-      width: 100%; /* ヘッダーの幅を常に画面幅に合わせる */
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      /* align-items: flex-start; 縦方向の配置を上揃えに */
-      /* flex-wrap: wrap; 折り返しを有効にする */
       padding: 0 1rem;
     }
 
@@ -46,12 +84,44 @@
     .header-nav-item.active {
       font-weight: bold;
     }
-    @media screen and (max-width: 767px) {
-      .header-sticky {
-        padding: 0 0.5rem; /* 左右のpaddingをさらに小さく調整 */
+
+    .header-about h1 {
+      /* h1のデフォルトの大きな文字サイズをリセット */
+      font-size: 1.1rem; /* 👈 ナビゲーションリンクと文字サイズを統一 */
+      margin-bottom: 0; /* タイトルの下の余白を調整 */
+      margin-top: 0;
+    }
+
+    #darkModeToggle {
+      border: none;
+      outline: none;
+      background-color: transparent;
+      cursor: pointer;
+    }
+
+
+
+    
+
+    /* レスポンシブ対応 */
+    @media (max-width: 768px) {
+      body {
+        padding-top: 150px; /* モバイルでは少し多めにパディングを取る */
       }
+      
+      .header-sticky {
+        flex-direction: column;
+        padding: 0.5rem 1rem;
+      }
+      
+      .header-nav .trigger {
+        margin-top: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
       .header-nav-item {
-        margin-left: 0.5rem; /* ナビゲーションアイテムの間隔を調整 */
+        margin: 0.25rem 0.5rem;
       }
     }
   </style>
@@ -62,6 +132,16 @@
   <!-- Enable responsiveness on mobile devices-->
   <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1"> -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- <div class="wrapper header-sticky">
+
+      <h1>
+        <a class="site-title" rel="author" href="{{ '/' | relative_url }}">
+          Manami Fujii
+        </a>
+      </h1>
+    </div> -->
+    
 
   <title>
     {% if page.title == "Home" %}
@@ -79,12 +159,6 @@
   <link rel="stylesheet" href="{{ '/public/css/timeline.css' | relative_url }}">
   <link rel="stylesheet" href="{{ site.baseurl }}/public/css/poole.css">
   <link rel="stylesheet" href="{{ site.baseurl }}/public/css/syntax.css">
-
-<!-- 以下，locakてすと -->
-  <link rel="stylesheet" href="{{ 'public/css/poole.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ 'public/css/syntax.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ 'public/css/hyde.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ 'public/css/hamburger.css' | relative_url }}">
 
   <link rel="stylesheet" href="http://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700|Abril+Fatface">
 
