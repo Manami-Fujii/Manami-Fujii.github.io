@@ -1,6 +1,25 @@
+:root {
+  --header-height: calc(44px + 1rem + env(safe-area-inset-top, 0px));
+}
+
+html { padding: 0; }
+
+html, body {
+  margin: 0;
+  overscroll-behavior-y: none;
+}
+
+html:has(body.dark-mode) {
+  background: #1e293b;
+}
+
+body {
+  padding-top: var(--header-height);
+}
+
 .site-header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 1000;
   background: #fff;
   color: #333;
@@ -18,7 +37,7 @@ body.dark-mode .site-header {
   justify-content: space-between;
   max-width: 1200px;
   margin-inline: auto;
-  padding: .5rem 1rem;
+  padding: calc(.5rem + env(safe-area-inset-top, 0px)) 1rem .5rem;
   gap: 1rem;
 }
 
@@ -59,8 +78,9 @@ body.dark-mode .site-header {
     display: none;
     position: absolute;
     inset: 100% 0 auto;
-    max-height: calc(100dvh - 70px);
+    max-height: calc(100dvh - var(--header-height));
     overflow-y: auto;
+    overscroll-behavior-y: contain;
     padding: .5rem 1rem;
     background: inherit;
     box-shadow: 0 4px 8px rgb(0 0 0 / 12%);
